@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee7dc">
+  <title>Ink and Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#"><span>ink <i>&</i> memories</span><small>A personal collection</small></a>
+    <div class="top-actions">
+      <button class="quiet-button" id="loginButton">Admin login</button>
+      <button class="primary-button hidden" id="newPostButton">＋ New post</button>
+      <button class="quiet-button hidden" id="logoutButton">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">PHOTOGRAPHS · FRAGMENTS · EVERYDAY THINGS</p>
+      <h1>A place for the things<br><em>I want to remember.</em></h1>
+      <p class="intro-note">Little moments, collected along the way.</p>
+    </section>
+
+    <section class="feed" id="feed" aria-live="polite">
+      <div class="empty-state"><span class="loader"></span><p>Opening the album…</p></div>
+    </section>
+    <footer>Made of moments, kept with care. <span>© <span id="year"></span> Ink & Memories</span></footer>
+  </main>
+
+  <dialog id="loginDialog" class="modal">
+    <form id="loginForm" class="modal-card">
+      <button type="button" class="close-button" data-close="loginDialog">×</button>
+      <p class="eyebrow">JUST YOU</p>
+      <h2>Admin sign in</h2>
+      <p class="muted">Sign in with the email address you registered in Supabase.</p>
+      <label>Email address<input id="loginEmail" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="primary-button full" type="submit">Sign in</button>
+      <p class="form-message" id="loginMessage"></p>
+    </form>
+  </dialog>
+
+  <dialog id="postDialog" class="modal">
+    <form id="postForm" class="modal-card post-form">
+      <button type="button" class="close-button" data-close="postDialog">×</button>
+      <p class="eyebrow">ADD TO YOUR COLLECTION</p>
+      <h2 id="postDialogTitle">Create a post</h2>
+      <label class="upload-zone" for="photoInput">
+        <span class="upload-icon">＋</span>
+        <strong>Choose photographs</strong>
+        <small>Select one or a group of photos</small>
+        <input id="photoInput" type="file" accept="image/*" multiple>
+      </label>
+      <div class="preview-strip" id="previewStrip"></div>
+      <label>Caption<textarea id="captionInput" rows="4" maxlength="2200" placeholder="Write a little something…"></textarea></label>
+      <p class="form-message" id="postMessage"></p>
+      <button class="primary-button full" type="submit" id="publishButton">Publish post</button>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
